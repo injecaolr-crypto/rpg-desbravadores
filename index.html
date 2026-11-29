@@ -1166,12 +1166,12 @@
 
         <div class="box-inset" style="border-color: rgba(234, 179, 8, 0.5);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                <label class="form-label" style="color: #facc15; margin: 0;"><i class="fa-solid fa-file-signature"></i> Assinatura Digital do Líder (Câmara):</label>
+                <label class="form-label" style="color: #facc15; margin: 0;"><i class="fa-solid fa-file-signature"></i> Assinatura Digital do Líder (Foto ou Arquivo):</label>
                 <span id="signatureStatusBadge" style="font-size: 10px; color: #f87171; font-weight: 700;">Pendente</span>
             </div>
-            <p style="font-size: 10px; color: #94a3b8; margin-bottom: 8px;">Exige a senha do líder (lider123) para fotografar e converter a assinatura para PNG limpo.</p>
+            <p style="font-size: 10px; color: #94a3b8; margin-bottom: 8px;">Exige a senha do líder (lider123) para selecionar imagem/arquivo ou fotografar e converter para PNG limpo.</p>
 
-            <input type="file" id="modalSignatureUpload" accept="image/*" capture="environment" onchange="handleSignatureCameraCapture(event)" class="file-sig-input" style="width: 100%;">
+            <input type="file" id="modalSignatureUpload" accept="image/*" onchange="handleSignatureCameraCapture(event)" class="file-sig-input" style="width: 100%;">
 
             <div id="signaturePreviewContainer" class="hidden" style="margin-top: 8px; text-align: center; background-color: #020617; padding: 8px; border-radius: 8px; border: 1px solid rgba(234, 179, 8, 0.3);">
                 <img id="imgSignaturePreview" src="" alt="Assinatura" style="max-height: 52px; margin: 0 auto; background-color: #ffffff; padding: 3px; border-radius: 4px; display: block;">
@@ -1840,38 +1840,36 @@
     }
 
     function exportBackupFile() {
-    if (!checkAppActivation()) return;
+        if (!checkAppActivation()) return;
 
-    try {
-        const backupPayload = buildBackupObject();
-        const jsonStr = JSON.stringify(backupPayload, null, 2);
-        const safeName = (profile.name || "desbravador").replace(/[^a-zA-Z0-9_-]/g, "_");
-        const fileName = `backup_dbv_${safeName}.json`;
+        try {
+            const backupPayload = buildBackupObject();
+            const jsonStr = JSON.stringify(backupPayload, null, 2);
+            const safeName = (profile.name || "desbravador").replace(/[^a-zA-Z0-9_-]/g, "_");
+            const fileName = `backup_dbv_${safeName}.json`;
 
-        // Se estiver rodando no Android Studio com ponte nativa configurada, abre o seletor de pasta/Drive
-        if (window.AndroidBackup && typeof window.AndroidBackup.saveBackupFile === "function") {
-            window.AndroidBackup.saveBackupFile(fileName, jsonStr);
-            return;
+            if (window.AndroidBackup && typeof window.AndroidBackup.saveBackupFile === "function") {
+                window.AndroidBackup.saveBackupFile(fileName, jsonStr);
+                return;
+            }
+
+            const blob = new Blob([jsonStr], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            alert("✅ Backup gerado com sucesso! Verifique a pasta de Downloads do aparelho.");
+        } catch (err) {
+            console.error("Erro ao exportar backup:", err);
+            alert("Não foi possível gerar o backup: " + (err && err.message ? err.message : "erro desconhecido"));
         }
-
-        // Fallback para navegador comum
-        const blob = new Blob([jsonStr], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = fileName;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        alert("Backup gerado! Se o navegador não perguntar a pasta, verifique a pasta Downloads.");
-    } catch (err) {
-        console.error("Erro ao exportar backup:", err);
-        alert("Não foi possível gerar o backup: " + (err && err.message ? err.message : "erro desconhecido"));
     }
-}
 
     function importBackupFile(event) {
         const file = event.target.files[0];
@@ -2273,7 +2271,7 @@
                 tempSignatureData = canvas.toDataURL('image/png');
                 tempSignatureName = file.name.replace(/\.[^/.]+$/, "") + "_assinatura.png";
                 updateSignaturePreviewUI();
-                alert("Assinatura fotografada, limpa e convertida para PNG!");
+                alert("Assinatura salva, limpa e convertida para PNG!");
             };
             img.src = e.target.result;
         };
