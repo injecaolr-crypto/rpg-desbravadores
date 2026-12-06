@@ -420,7 +420,7 @@
             .selector-title, .selector-sub { text-align: left; }
         }
 
-        select, input[type="text"], input[type="password"], textarea {
+        select, input[type="text"], input[type="tel"], input[type="password"], textarea {
             background-color: #0f172a;
             border: 1px solid #334155;
             color: #ffffff;
@@ -733,6 +733,65 @@
             .modal-box { padding: 22px; }
         }
 
+        .profile-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding-right: 26px;
+        }
+
+        .profile-photo-tab {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            background-color: #0f172a;
+            border: 1.5px solid #f59e0b;
+            border-radius: 12px;
+            padding: 5px;
+            width: 76px;
+            flex-shrink: 0;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+        }
+
+        .profile-photo-frame {
+            width: 64px;
+            height: 72px;
+            border-radius: 8px;
+            background-color: #020617;
+            border: 1px dashed #64748b;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 9px;
+            text-align: center;
+        }
+
+        .profile-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .profile-photo-btn-label {
+            font-size: 9px;
+            font-weight: 700;
+            color: #fde047;
+            background-color: #d97706;
+            border-radius: 6px;
+            padding: 2px 5px;
+            width: 100%;
+            text-align: center;
+            white-space: nowrap;
+        }
+
         .modal-box-lg {
             max-width: 680px;
             background-color: #0f172a;
@@ -837,6 +896,10 @@
             border-radius: 12px;
             border: 1px solid #cbd5e1;
             font-size: 12px;
+            width: 100%;
+            max-width: 100%;
+            overflow-wrap: anywhere;
+            word-break: break-word;
         }
 
         @media (min-width: 768px) {
@@ -862,13 +925,44 @@
             letter-spacing: 0.05em;
         }
 
-        .rep-info-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 6px;
+        .rep-info-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
             border-bottom: 1px solid #e2e8f0;
             padding-bottom: 10px;
             margin-bottom: 12px;
+        }
+
+        .rep-info-grid {
+            flex: 1;
+            min-width: 0;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .rep-photo-box {
+            width: 76px;
+            height: 88px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            color: #64748b;
+            flex-shrink: 0;
+        }
+
+        .rep-photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
         .rep-quests-box {
@@ -880,6 +974,32 @@
             overflow-y: auto;
         }
 
+        .rep-quest-item {
+            font-size: 11.5px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-bottom: 8px;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .rep-leader-sig-box {
+            margin-top: 4px;
+            border-top: 1px dashed #cbd5e1;
+            padding: 4px 6px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            background-color: #fefce8;
+            border-radius: 4px;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
         .rep-signatures-grid {
             margin-top: 20px;
             padding-top: 14px;
@@ -889,15 +1009,21 @@
             gap: 18px;
             text-align: center;
             font-size: 10px;
+            break-inside: avoid;
+            page-break-inside: avoid;
         }
 
         .sig-slot {
             border-top: 1px solid #94a3b8;
             padding-top: 8px;
+            min-width: 0;
+            break-inside: avoid;
+            page-break-inside: avoid;
         }
 
         .sig-slot img {
             max-height: 44px;
+            max-width: 100%;
             margin: 0 auto 4px auto;
             display: block;
             object-fit: contain;
@@ -912,61 +1038,132 @@
             color: #64748b;
         }
 
+        @page {
+            size: A4 portrait;
+            margin: 10mm;
+        }
+
         @media print {
             html, body {
                 background: #ffffff !important;
                 color: #000000 !important;
                 width: 100% !important;
+                max-width: 100% !important;
                 height: auto !important;
+                min-height: 0 !important;
                 margin: 0 !important;
                 padding: 0 !important;
                 overflow: visible !important;
             }
-            .no-print { display: none !important; }
-            body * { visibility: hidden; }
-            #reportModal, #reportModal *, #printableReport, #printableReport * {
-                visibility: visible;
+
+            .app-header,
+            .main-container,
+            .app-footer,
+            .modal-close,
+            .modal-actions,
+            .no-print {
+                display: none !important;
             }
+
             #reportModal {
-                position: absolute !important;
-                left: 0 !important;
-                top: 0 !important;
+                display: block !important;
+                position: static !important;
                 width: 100% !important;
+                max-width: 100% !important;
                 height: auto !important;
-                background: #ffffff !important;
+                min-height: 0 !important;
                 margin: 0 !important;
                 padding: 0 !important;
+                background: #ffffff !important;
                 overflow: visible !important;
             }
+
             #reportModal .modal-box-lg {
+                display: block !important;
+                position: static !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                height: auto !important;
+                max-height: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
                 border: none !important;
                 box-shadow: none !important;
-                max-width: 100% !important;
-                max-height: none !important;
                 background: #ffffff !important;
+                overflow: visible !important;
             }
-            #printableReport {
-                border: none !important;
-                padding: 8px !important;
+
+            .report-scroll {
+                display: block !important;
+                position: static !important;
                 width: 100% !important;
+                height: auto !important;
+                max-height: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
                 overflow: visible !important;
             }
+
+            #printableReport {
+                display: block !important;
+                position: static !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                height: auto !important;
+                margin: 0 !important;
+                padding: 4px !important;
+                border: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                background: #ffffff !important;
+                overflow: visible !important;
+                font-size: 11px !important;
+            }
+
+            .rep-info-top {
+                gap: 8px !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .rep-info-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 4px 8px !important;
+            }
+
             #repQuestsContainer {
+                display: block !important;
                 max-height: none !important;
+                height: auto !important;
                 overflow: visible !important;
                 border: none !important;
+                padding: 2px 0 !important;
                 background: #ffffff !important;
             }
-            #repQuestsContainer > div {
-                break-inside: avoid;
+
+            .rep-quest-item,
+            .rep-leader-sig-box,
+            .rep-signatures-grid,
+            .sig-slot {
+                break-inside: avoid !important;
                 page-break-inside: avoid;
-                margin-bottom: 10px !important;
             }
+
             img {
-                max-height: 100px !important;
+                max-width: 100% !important;
+                max-height: 92px !important;
                 width: auto !important;
-                break-inside: avoid;
+                height: auto !important;
+                break-inside: avoid !important;
                 page-break-inside: avoid;
+            }
+
+            .sig-slot img {
+                max-height: 42px !important;
+            }
+
+            .rep-leader-sig-box img {
+                max-height: 34px !important;
             }
         }
     </style>
@@ -980,9 +1177,9 @@
                 <img src="LOGO.png" alt="Logotipo" onerror="this.style.display='none'; this.parentElement.innerHTML='🛡️';">
             </div>
             <div class="brand-text">
-                <h1 id="headerClassName" class="font-game header-title">CLASSE DE AMIGO</h1>
+                <h1 id="headerClassName" class="font-game header-title">CLASSES DE AMIGO À GUIA</h1>
                 <p class="header-sub">Trilha Dividida: Físico &amp; Espiritual</p>
-                <p class="header-author"><i class="fa-solid fa-crown"></i> Autor do Projeto: Líder Luiz Eduardo (CPF: 56128690297)</p>
+                <p class="header-author"><i class="fa-solid fa-crown"></i> Projeto Líder Luiz Eduardo - Versão 2.2</p>
             </div>
         </div>
 
@@ -1074,8 +1271,26 @@
 <div id="profileModal" class="modal-backdrop hidden">
     <div class="modal-box">
         <button onclick="closeProfileModal()" class="modal-close"><i class="fa-solid fa-xmark"></i></button>
-        <h3 class="font-game" style="font-size: 18px; color: #fbbf24; margin-bottom: 4px; padding-right: 24px;"><i class="fa-solid fa-address-card"></i> Ficha Cadastral do Desbravador</h3>
-        <p style="font-size: 12px; color: #cbd5e1; margin-bottom: 14px;">Preencha seus dados oficiais.</p>
+
+        <div class="profile-top-bar">
+            <div>
+                <h3 class="font-game" style="font-size: 17px; color: #fbbf24; margin-bottom: 3px;"><i class="fa-solid fa-address-card"></i> Ficha Cadastral do Desbravador</h3>
+                <p style="font-size: 12px; color: #cbd5e1;">Preencha seus dados oficiais.</p>
+            </div>
+
+            <div class="profile-photo-tab" onclick="document.getElementById('inputProfilePhoto').click()" title="Bater foto para a ficha">
+                <div id="profilePhotoFrame" class="profile-photo-frame">
+                    <span id="profilePhotoPlaceholder"><i class="fa-solid fa-camera" style="font-size: 15px; display: block; margin-bottom: 2px;"></i>Foto 3x4</span>
+                    <img id="imgProfilePhotoPreview" src="" alt="Foto do Desbravador" class="hidden">
+                </div>
+                <span class="profile-photo-btn-label"><i class="fa-solid fa-camera"></i> Bater Foto</span>
+            </div>
+            <input type="file" id="inputProfilePhoto" accept="image/*" capture="environment" onchange="handleProfilePhotoCapture(event)" class="hidden">
+        </div>
+
+        <div id="removeProfilePhotoRow" class="hidden" style="text-align: right; margin-top: -6px; margin-bottom: 8px;">
+            <button type="button" onclick="removeProfilePhoto()" style="background: none; border: none; color: #f87171; font-size: 10px; text-decoration: underline; cursor: pointer;">Remover foto da ficha</button>
+        </div>
 
         <form id="profileForm" onsubmit="saveProfile(event)">
             <div class="form-group">
@@ -1094,6 +1309,16 @@
             </div>
             <div class="form-grid-2">
                 <div class="form-group">
+                    <label class="form-label">Número de Celular</label>
+                    <input type="tel" id="inputPhone" placeholder="Ex: (92) 99999-9999" style="width: 100%;">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">CPF</label>
+                    <input type="text" id="inputCpf" style="width: 100%;">
+                </div>
+            </div>
+            <div class="form-grid-2">
+                <div class="form-group">
                     <label class="form-label">Nome do Pai</label>
                     <input type="text" id="inputFather" style="width: 100%;">
                 </div>
@@ -1102,21 +1327,15 @@
                     <input type="text" id="inputMother" style="width: 100%;">
                 </div>
             </div>
-            <div class="form-grid-2">
-                <div class="form-group">
-                    <label class="form-label">CPF</label>
-                    <input type="text" id="inputCpf" style="width: 100%;">
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Tipo Sanguíneo</label>
-                    <select id="inputBlood" style="width: 100%;">
-                        <option value="Não informado">Selecione...</option>
-                        <option value="A+">A+</option><option value="A-">A-</option>
-                        <option value="B+">B+</option><option value="B-">B-</option>
-                        <option value="AB+">AB+</option><option value="AB-">AB-</option>
-                        <option value="O+">O+</option><option value="O-">O-</option>
-                    </select>
-                </div>
+            <div class="form-group">
+                <label class="form-label">Tipo Sanguíneo</label>
+                <select id="inputBlood" style="width: 100%;">
+                    <option value="Não informado">Selecione...</option>
+                    <option value="A+">A+</option><option value="A-">A-</option>
+                    <option value="B+">B+</option><option value="B-">B-</option>
+                    <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                    <option value="O+">O+</option><option value="O-">O-</option>
+                </select>
             </div>
             <div class="form-group">
                 <label class="form-label">Alergias ou Cuidados Médicos</label>
@@ -1209,17 +1428,24 @@
                     <span class="rep-badge">Classe de Amigo</span>
                     <h2 id="repMainTitle" class="font-game" style="font-size: 16px; margin-top: 6px;">CLUBE DE DESBRAVADORES - RELATÓRIO FÍSICO E PRÁTICO</h2>
                     <p style="color: #475569; font-size: 11px;">Portfólio Oficial do Desbravador</p>
-                    <p style="font-size: 10px; color: #64748b; margin-top: 2px;">Autor do Projeto: Líder Luiz Eduardo (CPF: 56128690297)</p>
+                    <p style="font-size: 10px; color: #64748b; margin-top: 2px;">Projeto Líder Luiz Eduardo - Versão 2.2</p>
                 </div>
 
-                <div class="rep-info-grid">
-                    <div><strong>Nome:</strong> <span id="repName">-</span></div>
-                    <div><strong>Idade:</strong> <span id="repAge">-</span></div>
-                    <div><strong>Pai:</strong> <span id="repFather">-</span></div>
-                    <div><strong>Mãe:</strong> <span id="repMother">-</span></div>
-                    <div><strong>CPF:</strong> <span id="repCpf">-</span></div>
-                    <div><strong>Tipo Sanguíneo:</strong> <span id="repBlood">-</span></div>
-                    <div style="grid-column: span 2;"><strong>Alergias:</strong> <span id="repAllergies">-</span></div>
+                <div class="rep-info-top">
+                    <div class="rep-info-grid">
+                        <div><strong>Nome:</strong> <span id="repName">-</span></div>
+                        <div><strong>Idade:</strong> <span id="repAge">-</span></div>
+                        <div><strong>Celular:</strong> <span id="repPhone">-</span></div>
+                        <div><strong>CPF:</strong> <span id="repCpf">-</span></div>
+                        <div><strong>Pai:</strong> <span id="repFather">-</span></div>
+                        <div><strong>Mãe:</strong> <span id="repMother">-</span></div>
+                        <div><strong>Tipo Sanguíneo:</strong> <span id="repBlood">-</span></div>
+                        <div><strong>Alergias:</strong> <span id="repAllergies">-</span></div>
+                    </div>
+                    <div id="repPhotoBox" class="rep-photo-box">
+                        <span id="repPhotoPlaceholder">Sem foto</span>
+                        <img id="imgRepPhoto" src="" alt="Foto" class="hidden">
+                    </div>
                 </div>
 
                 <div>
@@ -1287,12 +1513,12 @@
         </div>
         <h3 class="font-game" style="color: #facc15; font-size: 18px; margin-bottom: 8px;">Ativação por QR Code</h3>
         <p style="font-size: 12px; color: #cbd5e1; margin-bottom: 16px; line-height: 1.5;">
-            Aponte a câmara para o QR Code de liberação fornecido pela Liderança do Clube para ativar o aplicativo.
+            Aponte a câmera para o QR Code de liberação fornecido pela Liderança do Clube para ativar o aplicativo.
         </p>
 
         <div id="activationFormArea">
             <button onclick="startQrScanner()" class="btn btn-blue" style="width: 100%; padding: 12px; font-size: 13px;">
-                <i class="fa-solid fa-camera"></i> Abrir Câmara para Ler QR Code
+                <i class="fa-solid fa-camera"></i> Abrir Câmera para Ler QR Code
             </button>
         </div>
 
@@ -1310,7 +1536,7 @@
 </div>
 
 <footer class="app-footer no-print">
-    Painel RPG dos Desbravadores • Autor do Projeto: Líder Luiz Eduardo (CPF: 56128690297)
+    Painel RPG dos Desbravadores • Projeto Líder Luiz Eduardo - Versão 2.2
 </footer>
 
 <script>
@@ -1577,6 +1803,7 @@
     let tempAttachments = [];
     let tempSignatureData = "";
     let tempSignatureName = "";
+    let tempProfilePhoto = "";
 
     let reportSignatures = {
         diretor: localStorage.getItem('dbv_sig_diretor') || "",
@@ -1589,12 +1816,14 @@
         name: localStorage.getItem('dbv_name') || "",
         dob: localStorage.getItem('dbv_dob') || "",
         age: localStorage.getItem('dbv_age') || "10",
+        phone: localStorage.getItem('dbv_phone') || "",
         father: localStorage.getItem('dbv_father') || "",
         mother: localStorage.getItem('dbv_mother') || "",
         cpf: localStorage.getItem('dbv_cpf') || "",
         blood: localStorage.getItem('dbv_blood') || "Não informado",
         allergies: localStorage.getItem('dbv_allergies') || "",
-        address: localStorage.getItem('dbv_address') || ""
+        address: localStorage.getItem('dbv_address') || "",
+        photo: localStorage.getItem('dbv_photo') || ""
     };
 
     let playerXp = parseInt(localStorage.getItem('dbv_player_xp')) || 0;
@@ -1692,7 +1921,7 @@
             },
             () => {}
         ).catch(() => {
-            alert("Não foi possível acessar a câmara. Verifique as permissões do aplicativo no Android.");
+            alert("Não foi possível acessar a câmera. Verifique as permissões do aplicativo no Android.");
             stopQrScanner();
         });
     }
@@ -1729,7 +1958,7 @@
     function changeActiveClasse(key) {
         if (!checkAppActivation()) return;
         currentClassKey = key;
-        document.getElementById('headerClassName').innerText = classesData[key].name.toUpperCase();
+        document.getElementById('headerClassName').innerText = "CLASSES DE AMIGO À GUIA";
         document.querySelectorAll('.repClassNameBadge').forEach(el => el.innerText = classesData[key].name);
         renderMap();
     }
@@ -1803,7 +2032,7 @@
 
     function buildBackupObject() {
         const backupPayload = {
-            version: "2.0-offline",
+            version: "2.2-offline",
             exportedAt: new Date().toISOString(),
             activation: {
                 activated: localStorage.getItem('dbv_app_activated') || "true",
@@ -1889,12 +2118,14 @@
                     localStorage.setItem('dbv_name', profile.name || "");
                     localStorage.setItem('dbv_dob', profile.dob || "");
                     localStorage.setItem('dbv_age', profile.age || "10");
+                    localStorage.setItem('dbv_phone', profile.phone || "");
                     localStorage.setItem('dbv_father', profile.father || "");
                     localStorage.setItem('dbv_mother', profile.mother || "");
                     localStorage.setItem('dbv_cpf', profile.cpf || "");
                     localStorage.setItem('dbv_blood', profile.blood || "Não informado");
                     localStorage.setItem('dbv_allergies', profile.allergies || "");
                     localStorage.setItem('dbv_address', profile.address || "");
+                    localStorage.setItem('dbv_photo', profile.photo || "");
                 }
 
                 if (typeof parsed.playerXp === "number") {
@@ -1941,7 +2172,8 @@
 
     function updatePlayerHUD() {
         document.getElementById('headerPlayerName').innerText = profile.name ? profile.name : "Clique para Cadastrar";
-        document.getElementById('headerPlayerAge').innerText = `Idade: ${profile.age} anos | Sangue: ${profile.blood}`;
+        const phoneInfo = profile.phone ? ` | Cel: ${profile.phone}` : "";
+        document.getElementById('headerPlayerAge').innerText = `Idade: ${profile.age} anos | Sangue: ${profile.blood}${phoneInfo}`;
         document.getElementById('playerXp').innerText = playerXp;
 
         let currentRank = ranks[0].title;
@@ -2027,17 +2259,70 @@
         });
     }
 
+    function updateProfilePhotoUI() {
+        const img = document.getElementById('imgProfilePhotoPreview');
+        const placeholder = document.getElementById('profilePhotoPlaceholder');
+        const removeRow = document.getElementById('removeProfilePhotoRow');
+
+        if (tempProfilePhoto) {
+            img.src = tempProfilePhoto;
+            img.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+            removeRow.classList.remove('hidden');
+        } else {
+            img.src = "";
+            img.classList.add('hidden');
+            placeholder.classList.remove('hidden');
+            removeRow.classList.add('hidden');
+            const inputEl = document.getElementById('inputProfilePhoto');
+            if (inputEl) inputEl.value = "";
+        }
+    }
+
+    function handleProfilePhotoCapture(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                const maxWidth = 360;
+                const scaleSize = maxWidth / img.width;
+
+                canvas.width = img.width > maxWidth ? maxWidth : img.width;
+                canvas.height = img.width > maxWidth ? img.height * scaleSize : img.height;
+
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                tempProfilePhoto = canvas.toDataURL('image/jpeg', 0.65);
+                updateProfilePhotoUI();
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function removeProfilePhoto() {
+        tempProfilePhoto = "";
+        updateProfilePhotoUI();
+    }
+
     function openProfileModal() {
         if (!checkAppActivation()) return;
         document.getElementById('inputName').value = profile.name;
         document.getElementById('inputDob').value = profile.dob;
         document.getElementById('inputAge').value = profile.age + " anos";
+        document.getElementById('inputPhone').value = profile.phone || "";
         document.getElementById('inputFather').value = profile.father;
         document.getElementById('inputMother').value = profile.mother;
         document.getElementById('inputCpf').value = profile.cpf;
         document.getElementById('inputBlood').value = profile.blood;
         document.getElementById('inputAllergies').value = profile.allergies;
         document.getElementById('inputAddress').value = profile.address;
+        tempProfilePhoto = profile.photo || "";
+        updateProfilePhotoUI();
         document.getElementById('profileModal').classList.remove('hidden');
     }
 
@@ -2060,22 +2345,31 @@
         event.preventDefault();
         profile.name = document.getElementById('inputName').value.trim();
         profile.dob = document.getElementById('inputDob').value;
+        profile.phone = document.getElementById('inputPhone').value.trim();
         profile.father = document.getElementById('inputFather').value.trim();
         profile.mother = document.getElementById('inputMother').value.trim();
         profile.cpf = document.getElementById('inputCpf').value.trim();
         profile.blood = document.getElementById('inputBlood').value;
         profile.allergies = document.getElementById('inputAllergies').value.trim();
         profile.address = document.getElementById('inputAddress').value.trim();
+        profile.photo = tempProfilePhoto || "";
 
-        localStorage.setItem('dbv_name', profile.name);
-        localStorage.setItem('dbv_dob', profile.dob);
-        localStorage.setItem('dbv_age', profile.age);
-        localStorage.setItem('dbv_father', profile.father);
-        localStorage.setItem('dbv_mother', profile.mother);
-        localStorage.setItem('dbv_cpf', profile.cpf);
-        localStorage.setItem('dbv_blood', profile.blood);
-        localStorage.setItem('dbv_allergies', profile.allergies);
-        localStorage.setItem('dbv_address', profile.address);
+        try {
+            localStorage.setItem('dbv_name', profile.name);
+            localStorage.setItem('dbv_dob', profile.dob);
+            localStorage.setItem('dbv_age', profile.age);
+            localStorage.setItem('dbv_phone', profile.phone);
+            localStorage.setItem('dbv_father', profile.father);
+            localStorage.setItem('dbv_mother', profile.mother);
+            localStorage.setItem('dbv_cpf', profile.cpf);
+            localStorage.setItem('dbv_blood', profile.blood);
+            localStorage.setItem('dbv_allergies', profile.allergies);
+            localStorage.setItem('dbv_address', profile.address);
+            localStorage.setItem('dbv_photo', profile.photo);
+        } catch (err) {
+            alert("Atenção: O espaço local ficou cheio para salvar a foto. Salve um backup ou remova fotos antigas.");
+            console.error(err);
+        }
 
         updatePlayerHUD();
         closeProfileModal();
@@ -2448,17 +2742,17 @@
         const items = normalizeAttachments(q);
         if (items.length === 0) return "";
 
-        let html = `<div style="margin-top: 6px; display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start;">`;
+        let html = `<div style="margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; break-inside: avoid; page-break-inside: avoid;">`;
         items.forEach(item => {
             if (item.isImage || (item.data || "").startsWith('data:image')) {
                 html += `
-                    <div style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px; background-color: #ffffff;">
-                        <img src="${item.data}" alt="${item.name}" style="max-height: 76px; width: auto; border-radius: 4px; object-fit: cover; display: block;">
-                        <div style="font-size: 9px; color: #64748b; margin-top: 2px; max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${item.name}</div>
+                    <div style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 3px; background-color: #ffffff; max-width: 105px; break-inside: avoid; page-break-inside: avoid;">
+                        <img src="${item.data}" alt="${item.name}" style="max-height: 70px; max-width: 100%; width: auto; border-radius: 4px; object-fit: cover; display: block;">
+                        <div style="font-size: 8.5px; color: #64748b; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${item.name}</div>
                     </div>
                 `;
             } else {
-                html += `<div style="color: #2563eb; font-weight: 600; border: 1px solid #bfdbfe; border-radius: 6px; padding: 4px 8px; background-color: #eff6ff; font-size: 10px;"><i class="fa-solid fa-file-pdf"></i> Anexo PDF: ${item.name || 'Documento'}</div>`;
+                html += `<div style="color: #2563eb; font-weight: 600; border: 1px solid #bfdbfe; border-radius: 6px; padding: 4px 8px; background-color: #eff6ff; font-size: 10px; break-inside: avoid; page-break-inside: avoid;"><i class="fa-solid fa-file-pdf"></i> Anexo PDF: ${item.name || 'Documento'}</div>`;
             }
         });
         html += `</div>`;
@@ -2492,18 +2786,18 @@
 
         list.forEach(q => {
             const div = document.createElement('div');
-            div.style.cssText = "font-size: 12px; display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 8px;";
+            div.className = "rep-quest-item";
             const status = q.completed
                 ? '<span style="color: #059669; font-weight: 700;">[CONCLUÍDO]</span>'
                 : '<span style="color: #94a3b8;">[PENDENTE]</span>';
 
             let inner = `<div>${status} <strong>Fase #${q.id}: ${q.title}</strong> - <span style="color: #475569;">${q.desc}</span></div>`;
             if (q.note) {
-                inner += `<div style="color: #334155; font-style: italic; background-color: #f1f5f9; padding: 4px 6px; border-radius: 4px;">Resumo: ${q.note}</div>`;
+                inner += `<div style="color: #334155; font-style: italic; background-color: #f1f5f9; padding: 4px 6px; border-radius: 4px; break-inside: avoid; page-break-inside: avoid;">Resumo: ${q.note}</div>`;
             }
             inner += renderQuestAttachmentsInReport(q);
             if (q.signatureData) {
-                inner += `<div style="margin-top: 4px; border-top: 1px dashed #cbd5e1; padding-top: 4px; display: flex; align-items: center; gap: 8px; background-color: #fefce8; padding: 4px 6px; border-radius: 4px;"><span style="font-weight: 600; color: #854d0e;">Assinado pelo Líder:</span> <img src="${q.signatureData}" style="max-height: 36px; background-color: #ffffff; border: 1px solid #e2e8f0; padding: 2px; border-radius: 4px;"></div>`;
+                inner += `<div class="rep-leader-sig-box"><span style="font-weight: 600; color: #854d0e;">Assinado pelo Líder:</span> <img src="${q.signatureData}" style="max-height: 36px; max-width: 100%; background-color: #ffffff; border: 1px solid #e2e8f0; padding: 2px; border-radius: 4px;"></div>`;
             }
             div.innerHTML = inner;
             container.appendChild(div);
@@ -2514,11 +2808,24 @@
         if (!checkAppActivation()) return;
         document.getElementById('repName').innerText = profile.name || "Não informado";
         document.getElementById('repAge').innerText = profile.age ? profile.age + " anos" : "-";
+        document.getElementById('repPhone').innerText = profile.phone || "-";
         document.getElementById('repFather').innerText = profile.father || "-";
         document.getElementById('repMother').innerText = profile.mother || "-";
         document.getElementById('repCpf').innerText = profile.cpf || "-";
         document.getElementById('repBlood').innerText = profile.blood || "-";
         document.getElementById('repAllergies').innerText = profile.allergies || "Nenhuma";
+
+        const imgRep = document.getElementById('imgRepPhoto');
+        const repPlaceholder = document.getElementById('repPhotoPlaceholder');
+        if (profile.photo) {
+            imgRep.src = profile.photo;
+            imgRep.classList.remove('hidden');
+            repPlaceholder.classList.add('hidden');
+        } else {
+            imgRep.src = "";
+            imgRep.classList.add('hidden');
+            repPlaceholder.classList.remove('hidden');
+        }
 
         document.querySelectorAll('.repClassNameBadge').forEach(el => el.innerText = classesData[currentClassKey].name);
 
